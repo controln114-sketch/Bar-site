@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru" data-type="place" data-radius="round" data-buttons="pill" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VORONA — коктейльный бар в Москве</title>
+  <meta name="description" content="Коктейльная карта бара VORONA в Москве. Классика, авторские коктейли, лонги, безалкогольные напитки и кальяны.">
+  <meta name="site-kind" content="other">
+  <meta name="page-type" content="place">
+  <meta name="page-kind" content="place">
+  <meta name="theme-color" content="#020505">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VORONA — коктейльный бар в Москве">
+  <meta property="og:description" content="Напитки, кальяны, часы работы и бронирование столиков в VORONA.">
+  <meta property="og:image" content="media/negroni.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="media/mark.svg">
+  <link rel="preload" href="media/negroni.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
+      document.documentElement.classList.add('opening');
+      setTimeout(() => document.documentElement.classList.remove('opening'), 10500);
+    }
+  </script>
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <!-- VORONA · nav-split, photo entrance, menu strip, contacts. -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.4 9.6 14.4 10.6 24 12c-9.6 1.4-10.6 2.4-12 12C10.6 14.4 9.6 13.4 0 12 9.6 10.6 10.6 9.6 12 0Z"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M3 4h18l-2 16q-.1 1-1 1H6q-.9 0-1-1ZM4 12h5m5 0h6M5 18h14"/><path d="m8 10 5-2 2 5-5 2Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2c-2.1 3.8-7 8-7 12a7 7 0 0 0 14 0c0-4-4.9-8.2-7-12Z"/><path d="M8.2 14c0 1.8 1.1 3.2 3 3.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5 10-8 12-3-2-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="m7.7 2.8 2.1 4.6c.4.8-.2 1.4-1.6 3.1a14 14 0 0 0 5.3 5.3c1.7-1.4 2.3-2 3.1-1.6l4.6 2.1c.9.4.7 1.6.1 3C20.8 20.6 19.8 22 17 21.5 10.4 20.4 3.6 13.6 2.5 7 .9-1 7.3 2 7.7 2.8Z"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5q0-2 2-2h10q1 0 1 1v1"/></symbol>
+  </svg>
+
+  <div id="intro" class="intro" aria-hidden="true">
+    <div class="quote">
+      <span>У каждой ночи</span> <em>свой вкус.</em>
+    </div>
+    <div class="intro-line"><i></i><svg><use href="#i-star"/></svg><i></i></div>
+    <button class="skip-intro" type="button" tabindex="-1">Пропустить <svg><use href="#i-arrow"/></svg></button>
+  </div>
+
+  <header class="nav">
+    <div class="wrap bar">
+      <a class="skip-link" href="#menu">Перейти к меню</a>
+      <a class="brand" href="#home" aria-label="VORONA, на главную">
+        <img src="media/mark.svg" width="61" height="56" alt="">
+        <span>VORONA<small>Cocktail bar</small></span>
+      </a>
+      <nav class="navigation" id="navigation" aria-label="Разделы сайта">
+        <a href="#home" aria-current="location">Главная</a>
+        <a href="#menu">Меню</a>
+        <a href="#hookah">Кальяны</a>
+        <a href="#contacts">Контакты</a>
+        <button class="nav-book btn glass" type="button" data-book>Забронировать <svg><use href="#i-up"/></svg></button>
+      </nav>
+      <div class="nav-actions">
+        <button class="mute-away glass" type="button" aria-label="Выключить музыку" title="Выключить музыку" hidden>
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9c2 2 2 4 0 6M19 6c4 4 4 8 0 12"/></svg>
+        </button>
+        <button class="book btn glass" type="button" data-book><span>Забронировать</span><svg><use href="#i-up"/></svg></button>
+        <button class="hamburger glass" type="button" aria-label="Открыть навигацию" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="experience">
+      <div class="pin">
+        <section class="hero hero--photo" id="cocktail" data-enter aria-label="Коктейль вечера">
+          <div class="atmosphere"></div>
+          <div class="hero-layout wrap">
+            <div class="art" role="img" aria-label="Охлаждённый Негрони со льдом и завитком апельсиновой цедры в мятном неоновом свете">
+              <div class="sunrise"></div>
+              <div class="hero-image">
+                <img src="media/negroni.webp" width="1254" height="1254" fetchpriority="high" alt="">
+                <div class="aura"><i></i><i></i></div>
+                <div class="glass-light"></div>
+                <div class="condensation"></div>
+              </div>
+            </div>
+            <div class="story">
+              <div class="eyebrow"><span class="star-line"><svg><use href="#i-star"/></svg></span>Хит бара</div>
+              <h1 data-enter-whole><span class="visually-hidden">Коктейль </span>Negroni</h1>
+              <button type="button" class="recipe glass" aria-label="Показать пропорции Негрони" aria-pressed="false" aria-describedby="negroni-note">
+                <span class="recipe-note" id="negroni-note">Джин, Campari, красный вермут и&nbsp;апельсиновая цедра</span>
+                <span class="measures">
+                  <span><svg><use href="#i-glass"/></svg>90 мл</span>
+                  <span><svg><use href="#i-drop"/></svg>24%</span>
+                  <strong data-assumed>790 ₽</strong>
+                </span>
+                <span class="formula" id="proportions" hidden>
+                  <span>Джин <b>30 мл</b></span>
+                  <span>Красный вермут <b>30 мл</b></span>
+                  <span>Биттер Campari <b>30 мл</b></span>
+                  <span>Цедра апельсина <b>1 завиток</b></span>
+                </span>
+              </button>
+              <a class="btn main-cta" href="#menu">Смотреть меню <svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="feathers" aria-hidden="true">
+            <span class="feather f-left"><img src="media/plume.webp" width="1774" height="887" alt=""></span>
+            <span class="feather f-high"><img src="media/plume.webp" width="1774" height="887" alt=""></span>
+            <span class="feather f-far"><img src="media/plume.webp" width="1774" height="887" alt=""></span>
+          </div>
+          <div class="wrap scene-bottom">
+            <button type="button" class="sound" aria-label="Включить музыку" aria-pressed="false">
+              <span class="wave glass" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="sound-label">Звук выкл.</span>
+            </button>
+            <a class="scroll-hint" href="#menu"><span class="mouse"></span>Листайте вниз</a>
+            <div class="index" aria-hidden="true"><b>01</b><span></span>03</div>
+          </div>
+        </section>
+      </div>
+      <div class="approach" aria-hidden="true"></div>
+      <div class="menu-track">
+        <section id="menu" class="menu" aria-labelledby="menu-heading">
+          <div class="wrap menu-inner">
+            <div class="section-title">
+              <h2 id="menu-heading">Барная карта</h2>
+              <div class="index" aria-hidden="true"><b>02</b><span></span>03</div>
+            </div>
+            <div id="categories" role="tablist" aria-label="Категории меню"></div>
+            <div class="card-tray">
+              <div id="cards" role="tabpanel"></div>
+              <div id="courier" class="crow" aria-hidden="true"></div>
+            </div>
+            <noscript>Для просмотра всех позиций меню включите JavaScript в браузере.</noscript>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div class="transition" hidden aria-hidden="true">
+    <canvas id="silk"></canvas>
+    <div id="puller" class="crow"></div>
+  </div>
+  <footer class="closing" id="contacts">
+    <div class="wrap">
+      <div class="visit">
+        <div class="portrait">
+          <img width="1254" height="1254" src="media/raven.webp" loading="lazy" alt="Чёрная ворона в неоновом свете">
+        </div>
+        <div class="visit-text">
+          <div class="eyebrow"><span class="star-line"><svg><use href="#i-star"/></svg></span>VORONA</div>
+          <h2>Контакты</h2>
+          <address>
+            <div class="line"><svg><use href="#i-pin"/></svg><div><span>Адрес бара</span><p data-assumed>Москва, пер. Чёрного Крыла, 7</p></div></div>
+            <div class="line"><svg><use href="#i-time"/></svg><div><span>Часы работы</span><p data-assumed>Ежедневно с 18:00 до 03:00</p></div></div>
+            <div class="line"><svg><use href="#i-phone"/></svg><div><span>Телефон владельца</span><a class="link" data-assumed href="tel:+70005551707">+7 (000) 555-17-07</a></div>
+              <button type="button" class="copy" aria-label="Скопировать телефон владельца"><svg><use href="#i-copy"/></svg></button>
+            </div>
+          </address>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© VORONA <span class="year">2026</span> <span class="age">18+</span></span>
+        <a href="#home" class="to-top">Наверх <svg><use href="#i-arrow"/></svg></a>
+        <div class="index" aria-hidden="true"><b>03</b><span></span>03</div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detail" class="window glass" aria-labelledby="detail-title">
+    <button type="button" class="close glass" aria-label="Закрыть карточку" autofocus><svg><use href="#i-cross"/></svg></button>
+    <div class="detail-body">
+      <div id="detail-copy">
+        <div class="eyebrow type" id="detail-kind"></div>
+        <h2 class="type" id="detail-title"></h2>
+        <p class="tasting type"></p>
+        <div class="composition">
+          <span class="small-label type">Состав</span>
+          <p class="ingredients type"></p>
+        </div>
+        <div class="item-info type"></div>
+        <div class="detail-price type" data-assumed></div>
+      </div>
+      <div class="detail-art" aria-hidden="true">
+        <div class="drink-picture"></div>
+      </div>
+    </div>
+    <div class="detail-nav">
+      <button type="button" class="prev glass" aria-label="Предыдущая позиция"><svg><use href="#i-arrow"/></svg></button>
+      <span id="item-number"></span>
+      <button type="button" class="next glass" aria-label="Следующая позиция"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="reservation" class="window glass" aria-labelledby="book-title">
+    <button type="button" class="close glass" aria-label="Закрыть" autofocus><svg><use href="#i-cross"/></svg></button>
+    <div class="eyebrow"><span class="star-line"><svg><use href="#i-star"/></svg></span>VORONA</div>
+    <h2 id="book-title">Бронь столика</h2>
+    <p>Позвоните владельцу бара и&nbsp;назовите дату, время и&nbsp;количество гостей.</p>
+    <div class="booking-phone"><a href="tel:+70005551707">+7 (000) 555-17-07</a><button type="button" class="copy" aria-label="Скопировать телефон владельца"><svg><use href="#i-copy"/></svg></button></div>
+    <p class="book-hours" data-assumed>Ежедневно с 18:00 до 03:00</p>
+    <a class="btn main-cta" href="tel:+70005551707"><svg><use href="#i-phone"/></svg>Позвонить в бар</a>
+  </dialog>
+  <div class="toast" role="status"></div>
+  <div class="rail" role="scrollbar" aria-controls="home" aria-orientation="vertical" aria-label="Прокрутка страницы" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+    <div class="track"><span></span><i class="thumb"><b></b></i></div>
+  </div>
+  <audio id="music" preload="none" loop src="media/nocturne.mp3"></audio>
+  <script src="catalog.js"></script>
+  <script src="sky.js"></script>
+  <script src="effects.js"></script>
+  <script src="bar.js"></script>
+  <script src="controls.js"></script>
+</body>
+</html>
